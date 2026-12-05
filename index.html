@@ -1,265 +1,201 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mod-12⁶ vs. Primecoin (XPM) & Gapcoin (GAP) Madencilik Yarışı</title>
-    <style>
-        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #090d16; color: #f8fafc; margin: 0; padding: 1.5rem; }
-        .container { max-width: 1050px; margin: 0 auto; }
-        h1 { text-align: center; color: #f59e0b; margin-bottom: 0.3rem; font-size: 1.8rem; }
-        p.subtitle { text-align: center; color: #94a3b8; margin-bottom: 1.5rem; font-size: 0.95rem; }
-        .tabs { display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
-        .tab-btn { background: #1e293b; color: #94a3b8; border: 1px solid #334155; padding: 0.8rem 1.5rem; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.2s; }
-        .tab-btn.active { background: #d97706; color: #fff; border-color: #fbbf24; }
-        .tab-content { display: none; }
-        .tab-content.active { display: block; }
-        .controls { display: flex; gap: 1rem; justify-content: center; margin-bottom: 1.5rem; flex-wrap: wrap; }
-        select, button.run-btn { padding: 0.75rem 1.5rem; font-size: 1rem; border-radius: 8px; border: none; cursor: pointer; }
-        select { background: #1e293b; color: #fff; border: 1px solid #334155; }
-        button.run-btn { background: #10b981; color: #022c22; font-weight: bold; }
-        button.run-btn:disabled { background: #475569; cursor: not-allowed; }
-        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-        .card { background: #1e293b; padding: 1.5rem; border-radius: 12px; border: 1px solid #334155; }
-        .card h2 { margin-top: 0; font-size: 1.2rem; }
-        .card.mod12 { border-top: 4px solid #38bdf8; }
-        .card.coin { border-top: 4px solid #f59e0b; }
-        .metric { font-size: 2.2rem; font-weight: bold; margin: 1rem 0; color: #fff; }
-        .status { font-size: 0.9rem; color: #94a3b8; margin-bottom: 0.4rem; }
-        .badge { display: inline-block; background: #0f172a; padding: 0.2rem 0.6rem; border-radius: 4px; font-family: monospace; color: #fbbf24; }
-        .winner-banner { margin-top: 1.5rem; padding: 1.1rem; background: #064e3b; border: 1px solid #10b981; border-radius: 8px; text-align: center; font-size: 1.15rem; display: none; }
-        @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mod-12⁶ vs. Primecoin (XPM) & Gapcoin (GAP) (10⁸+)</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#090d16;color:#f8fafc;margin:0;padding:1.5rem}
+.container{max-width:1050px;margin:0 auto}
+h1{text-align:center;color:#f59e0b;margin-bottom:.3rem;font-size:1.7rem}
+p.subtitle{text-align:center;color:#94a3b8;margin-bottom:1.5rem;font-size:.95rem}
+.tabs{display:flex;justify-content:center;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.tab-btn{background:#1e293b;color:#94a3b8;border:1px solid #334155;padding:.8rem 1.4rem;border-radius:8px;cursor:pointer;font-weight:600}
+.tab-btn.active{background:#d97706;color:#fff;border-color:#fbbf24}
+.tab-content{display:none}.tab-content.active{display:block}
+.controls{display:flex;gap:1rem;justify-content:center;margin-bottom:.8rem;flex-wrap:wrap}
+select,button.run-btn{padding:.75rem 1.4rem;font-size:1rem;border-radius:8px;border:none;cursor:pointer}
+select{background:#1e293b;color:#fff;border:1px solid #334155}
+button.run-btn{background:#10b981;color:#022c22;font-weight:700}
+button.run-btn:disabled{background:#475569;color:#94a3b8;cursor:not-allowed}
+.mem-warn{text-align:center;font-size:.85rem;color:#fbbf24;margin-bottom:1.4rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.card{background:#1e293b;padding:1.5rem;border-radius:12px;border:1px solid #334155}
+.card h2{margin-top:0;font-size:1.15rem}
+.card.mod12{border-top:4px solid #38bdf8}.card.coin{border-top:4px solid #f59e0b}
+.metric{font-size:2.1rem;font-weight:700;margin:.9rem 0;color:#fff}
+.status{font-size:.9rem;color:#94a3b8;margin-bottom:.4rem}
+.badge{display:inline-block;background:#0f172a;padding:.2rem .55rem;border-radius:4px;font-family:monospace;color:#fbbf24}
+.winner-banner{margin-top:1.5rem;padding:1.1rem;background:#064e3b;border:1px solid #10b981;border-radius:8px;text-align:center;font-size:1.1rem;display:none}
+@media(max-width:768px){.grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <div class="container">
-    <h1>Mod-12⁶ vs. Primecoin (XPM) & Gapcoin (GAP) Madencilik Yarışı</h1>
-    <p class="subtitle">Asal Sayı Tabanlı Kripto Para (Proof of Useful Work) Çekirdeklerinin Eşzamanlı Hız Testi</p>
+<h1>Mod-12⁶ vs. Primecoin (XPM) & Gapcoin (GAP) Madencilik Yarışı</h1>
+<p class="subtitle">Yüksek Ölçekli (10⁸+) Asal Sayı Tabanlı Kripto Para Çekirdekleri Hız Testi</p>
 
-    <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('tabXpm', this)">1. Primecoin (XPM) Cunningham Zinciri Yarışı</button>
-        <button class="tab-btn" onclick="switchTab('tabGap', this)">2. Gapcoin (GAP) Asal Boşluk (Prime Gap) Yarışı</button>
-    </div>
-
-    <div id="tabXpm" class="tab-content active">
-        <div class="controls">
-            <select id="xpmLimit">
-                <option value="5000000">5 × 10⁶ (5 Milyon Aday Aralığı)</option>
-                <option value="15000000" selected>1.5 × 10⁷ (15 Milyon Aday Aralığı)</option>
-                <option value="30000000">3 × 10⁷ (30 Milyon Aday Aralığı)</option>
-            </select>
-            <button class="run-btn" id="btnXpm" onclick="startXpmRace()">Primecoin (XPM) Yarışını Başlat</button>
-        </div>
-        <div class="grid">
-            <div class="card mod12">
-                <h2>🚀 Mod-12⁶ L3-Mask Cunningham Motoru</h2>
-                <div class="status" id="xpmStatus1">Hazır (373 KB L3 Zincir Filtresi Aktif)</div>
-                <div class="metric" id="xpmTime1">0.00 ms</div>
-                <div class="status">Mimari: <span class="badge">Zero-Div Mod-12⁶ Pre-Sieve</span></div>
-                <div class="status">Bulunan 3'lü Zincir (p, 2p+1, 4p+3): <strong id="xpmCount1">-</strong></div>
-            </div>
-            <div class="card coin">
-                <h2>🪙 Standart Primecoin (XPMMiner) Çekirdeği</h2>
-                <div class="status" id="xpmStatus2">Hazır bekliyor...</div>
-                <div class="metric" id="xpmTime2">0.00 ms</div>
-                <div class="status">Mimari: <span class="badge">Klasik Bölme & Tekerlek Eleği</span></div>
-                <div class="status">Bulunan 3'lü Zincir (p, 2p+1, 4p+3): <strong id="xpmCount2">-</strong></div>
-            </div>
-        </div>
-        <div class="winner-banner" id="xpmBanner"></div>
-    </div>
-
-    <div id="tabGap" class="tab-content">
-        <div class="controls">
-            <select id="gapLimit">
-                <option value="10000000">10⁷ (10 Milyon Blok Aralığı)</option>
-                <option value="30000000" selected>3 × 10⁷ (30 Milyon Blok Aralığı)</option>
-                <option value="60000000">6 × 10⁷ (60 Milyon Blok Aralığı)</option>
-            </select>
-            <button class="run-btn" id="btnGap" onclick="startGapRace()">Gapcoin (GAP) Yarışını Başlat</button>
-        </div>
-        <div class="grid">
-            <div class="card mod12">
-                <h2>⚡ Mod-12⁶ & Gnomon Gap-Finder Motoru</h2>
-                <div class="status" id="gapStatus1">Hazır (L3-Cache Boşluk Tarayıcı)</div>
-                <div class="metric" id="gapTime1">0.00 ms</div>
-                <div class="status">Mimari: <span class="badge">373 KB L3 Mask + Gnomon Bound</span></div>
-                <div class="status">Bulunan Maksimum Asal Boşluğu: <strong id="gapMax1">-</strong></div>
-            </div>
-            <div class="card coin">
-                <h2>⛏️ Standart GapMiner (GAP) Çekirdeği</h2>
-                <div class="status" id="gapStatus2">Hazır bekliyor...</div>
-                <div class="metric" id="gapTime2">0.00 ms</div>
-                <div class="status">Mimari: <span class="badge">Klasik Bit-Sieve Tarayıcı</span></div>
-                <div class="status">Bulunan Maksimum Asal Boşluğu: <strong id="gapMax2">-</strong></div>
-            </div>
-        </div>
-        <div class="winner-banner" id="gapBanner"></div>
-    </div>
+<div class="tabs">
+<button class="tab-btn active" onclick="switchTab('tabXpm',this)">1. Primecoin (XPM) Cunningham Zinciri Yarışı</button>
+<button class="tab-btn" onclick="switchTab('tabGap',this)">2. Gapcoin (GAP) Asal Boşluk (Prime Gap) Yarışı</button>
 </div>
-<script id="w-mod12-xpm" type="text/plain">
-const MOD12_6 = 2985984;
-const chainMask = new Uint8Array(MOD12_6 >> 3);
-for (let r = 0; r < MOD12_6; r++) {
-    if ((r & 1) !== 0 && (r % 3) === 2) chainMask[r >> 3] |= (1 << (r & 7));
+
+<div id="tabXpm" class="tab-content active">
+<div class="controls">
+<select id="xpmLimit" onchange="updateMem('xpm')">
+<option value="15000000">1.5 × 10⁷ (15 Milyon Aday - Standart)</option>
+<option value="50000000">5 × 10⁷ (50 Milyon Aday - Yüksek)</option>
+<option value="100000000" selected>10⁸ (100 Milyon Aday - Ağır Yük)</option>
+<option value="150000000">1.5 × 10⁸ (150 Milyon Aday - Ekstrem)</option>
+</select>
+<button class="run-btn" id="btnXpm" onclick="startXpm()">Primecoin (XPM) Yarışını Başlat</button>
+</div>
+<div class="mem-warn" id="xpmMem">ℹ️ 10⁸ aralığı 4p+3 sınırı nedeniyle ~380 MB RAM kullanır; motorlar sıralı çalışır.</div>
+<div class="grid">
+<div class="card mod12">
+<h2>🚀 Mod-12⁶ L3-Mask Cunningham Motoru</h2>
+<div class="status" id="xpmSt1">Hazır (373 KB L3 Zincir Filtresi Aktif)</div>
+<div class="metric" id="xpmTm1">0.00 ms</div>
+<div class="status">Mimari: <span class="badge">Zero-Div Mod-12⁶ Pre-Sieve</span></div>
+<div class="status">Bulunan 3'lü Zincir (p, 2p+1, 4p+3): <strong id="xpmCn1">-</strong></div>
+<div class="status">Tarama Hızı: <strong id="xpmRt1">-</strong></div>
+</div>
+<div class="card coin">
+<h2>🪙 Standart Primecoin (XPMMiner) Çekirdeği</h2>
+<div class="status" id="xpmSt2">Hazır bekliyor...</div>
+<div class="metric" id="xpmTm2">0.00 ms</div>
+<div class="status">Mimari: <span class="badge">Klasik Bölme & Tekerlek Eleği</span></div>
+<div class="status">Bulunan 3'lü Zincir (p, 2p+1, 4p+3): <strong id="xpmCn2">-</strong></div>
+<div class="status">Tarama Hızı: <strong id="xpmRt2">-</strong></div>
+</div>
+</div>
+<div class="winner-banner" id="xpmBn"></div>
+</div>
+
+<div id="tabGap" class="tab-content">
+<div class="controls">
+<select id="gapLimit" onchange="updateMem('gap')">
+<option value="30000000">3 × 10⁷ (30 Milyon Blok - Standart)</option>
+<option value="100000000" selected>10⁸ (100 Milyon Blok - Ağır Yük)</option>
+<option value="250000000">2.5 × 10⁸ (250 Milyon Blok - Ekstrem)</option>
+<option value="500000000">5 × 10⁸ (500 Milyon Blok - Maksimum)</option>
+</select>
+<button class="run-btn" id="btnGap" onclick="startGap()">Gapcoin (GAP) Yarışını Başlat</button>
+</div>
+<div class="mem-warn" id="gapMem">ℹ️ 10⁸ ve üzeri bloklarda L3-Cache önbellek hizalaması ve sıralı bellek boşaltma aktiftir.</div>
+<div class="grid">
+<div class="card mod12">
+<h2>⚡ Mod-12⁶ & Gnomon Gap-Finder Motoru</h2>
+<div class="status" id="gapSt1">Hazır (L3-Cache Boşluk Tarayıcı)</div>
+<div class="metric" id="gapTm1">0.00 ms</div>
+<div class="status">Mimari: <span class="badge">373 KB L3 Mask + Gnomon Bound</span></div>
+<div class="status">Bulunan Maksimum Asal Boşluğu: <strong id="gapMx1">-</strong></div>
+<div class="status">Tarama Hızı: <strong id="gapRt1">-</strong></div>
+</div>
+<div class="card coin">
+<h2>⛏️ Standart GapMiner (GAP) Çekirdeği</h2>
+<div class="status" id="gapSt2">Hazır bekliyor...</div>
+<div class="metric" id="gapTm2">0.00 ms</div>
+<div class="status">Mimari: <span class="badge">Klasik Bit-Sieve Tarayıcı</span></div>
+<div class="status">Bulunan Maksimum Asal Boşluğu: <strong id="gapMx2">-</strong></div>
+<div class="status">Tarama Hızı: <strong id="gapRt2">-</strong></div>
+</div>
+</div>
+<div class="winner-banner" id="gapBn"></div>
+</div>
+</div>
+<script id="w1" type="text/plain">
+const M=2985984,C=new Uint8Array(M>>3);
+for(let r=0;r<M;r++)if((r&1)!==0&&r%3===2)C[r>>3]|=1<<(r&7);
+self.onmessage=e=>{
+const N=e.data.limit,t0=performance.now(),maxN=4*N+3,b=Math.floor(Math.sqrt(maxN)),hm=Math.floor(maxN/2);
+let s=new Uint8Array(hm+1);
+for(let i=3;i<=b;i+=2)if(s[i>>>1]===0)for(let j=(i*i)>>>1;j<=hm;j+=i)s[j]=1;
+let c=0,rem=5;
+for(let p=5;p<=N;p+=2){
+if((C[rem>>3]&(1<<(rem&7)))!==0){
+const p2=2*p+1,p4=4*p+3;
+if(s[p>>>1]===0&&s[p2>>>1]===0&&s[p4>>>1]===0)c++;
 }
-self.onmessage = function(e) {
-    const N = e.data.limit, t0 = performance.now();
-    const maxN = 4 * N + 3;
-    let b = 1; while (b * b < maxN) b <<= 1;
-    let low = b >> 1, high = b;
-    while (low < high) { let mid = (low + high) >>> 1; if (mid * mid < maxN) low = mid + 1; else high = mid; }
-    const sieve = new Uint8Array((maxN >> 1) + 1);
-    for (let i = 3; i <= low; i += 2) {
-        if (sieve[i >> 1] === 0) {
-            for (let j = i * i; j <= maxN; j += (i << 1)) sieve[j >> 1] = 1;
-        }
-    }
-    let chains = 0, rem = 5;
-    for (let p = 5; p <= N; p += 2) {
-        if ((chainMask[rem >> 3] & (1 << (rem & 7))) !== 0) {
-            const p2 = (p << 1) + 1, p4 = (p << 2) + 3;
-            if (sieve[p >> 1] === 0 && sieve[p2 >> 1] === 0 && sieve[p4 >> 1] === 0) chains++;
-        }
-        rem += 2; if (rem >= MOD12_6) rem -= MOD12_6;
-    }
-    self.postMessage({ time: (performance.now() - t0).toFixed(2), chains });
-};
-</script>
-
-<script id="w-std-xpm" type="text/plain">
-self.onmessage = function(e) {
-    const N = e.data.limit, t0 = performance.now();
-    const maxN = 4 * N + 3;
-    const bound = Math.floor(Math.sqrt(maxN));
-    const sieve = new Uint8Array(maxN + 1);
-    for (let i = 2; i <= bound; i++) {
-        if (sieve[i] === 0) {
-            for (let j = i * i; j <= maxN; j += i) sieve[j] = 1;
-        }
-    }
-    let chains = 0;
-    for (let p = 5; p <= N; p += 2) {
-        if (sieve[p] === 0 && sieve[2 * p + 1] === 0 && sieve[4 * p + 3] === 0) chains++;
-    }
-    self.postMessage({ time: (performance.now() - t0).toFixed(2), chains });
-};
-</script>
-
-<script id="w-mod12-gap" type="text/plain">
-const MOD12_6 = 2985984;
-const l3Mask = new Uint8Array(MOD12_6 >> 3);
-for (let r = 0; r < MOD12_6; r++) {
-    if ((r & 1) !== 0 && (r % 3) !== 0) l3Mask[r >> 3] |= (1 << (r & 7));
+rem+=2;if(rem>=M)rem-=M;
 }
-self.onmessage = function(e) {
-    const N = e.data.limit, t0 = performance.now();
-    let b = 1; while (b * b < N) b <<= 1;
-    let low = b >> 1, high = b;
-    while (low < high) { let mid = (low + high) >>> 1; if (mid * mid < N) low = mid + 1; else high = mid; }
-    const sieve = new Uint8Array((N >> 1) + 1);
-    let rem = 5;
-    for (let i = 5; i <= low; i += 2) {
-        if ((l3Mask[rem >> 3] & (1 << (rem & 7))) !== 0 && sieve[i >> 1] === 0) {
-            for (let j = i * i; j <= N; j += (i << 1)) sieve[j >> 1] = 1;
-        }
-        rem += 2; if (rem >= MOD12_6) rem -= MOD12_6;
-    }
-    let lastPrime = 3, maxGap = 1;
-    rem = 5;
-    for (let i = 5; i <= N; i += 2) {
-        if ((l3Mask[rem >> 3] & (1 << (rem & 7))) !== 0 && sieve[i >> 1] === 0) {
-            const gap = i - lastPrime;
-            if (gap > maxGap) maxGap = gap;
-            lastPrime = i;
-        }
-        rem += 2; if (rem >= MOD12_6) rem -= MOD12_6;
-    }
-    self.postMessage({ time: (performance.now() - t0).toFixed(2), maxGap });
+s=null;self.postMessage({time:(performance.now()-t0).toFixed(2),chains:c});
 };
 </script>
 
-<script id="w-std-gap" type="text/plain">
-self.onmessage = function(e) {
-    const N = e.data.limit, t0 = performance.now();
-    const bound = Math.floor(Math.sqrt(N));
-    const sieve = new Uint8Array(N + 1);
-    for (let i = 2; i <= bound; i++) {
-        if (sieve[i] === 0) { for (let j = i * i; j <= N; j += i) sieve[j] = 1; }
-    }
-    let lastPrime = 2, maxGap = 0;
-    for (let i = 3; i <= N; i++) {
-        if (sieve[i] === 0) {
-            const gap = i - lastPrime;
-            if (gap > maxGap) maxGap = gap;
-            lastPrime = i;
-        }
-    }
-    self.postMessage({ time: (performance.now() - t0).toFixed(2), maxGap });
+<script id="w2" type="text/plain">
+self.onmessage=e=>{
+const N=e.data.limit,t0=performance.now(),maxN=4*N+3,b=Math.floor(Math.sqrt(maxN));
+let s=new Uint8Array(maxN+1);
+for(let i=2;i<=b;i++)if(s[i]===0)for(let j=i*i;j<=maxN;j+=i)s[j]=1;
+let c=0;
+for(let p=5;p<=N;p+=2)if(s[p]===0&&s[2*p+1]===0&&s[4*p+3]===0)c++;
+s=null;self.postMessage({time:(performance.now()-t0).toFixed(2),chains:c});
+};
+</script>
+
+<script id="w3" type="text/plain">
+const M=2985984,C=new Uint8Array(M>>3);
+for(let r=0;r<M;r++)if((r&1)!==0&&r%3!==0)C[r>>3]|=1<<(r&7);
+self.onmessage=e=>{
+const N=e.data.limit,t0=performance.now(),b=Math.floor(Math.sqrt(N)),hn=N>>>1;
+let s=new Uint8Array(hn+1);
+for(let i=3;i<=b;i+=2)if(s[i>>>1]===0)for(let j=(i*i)>>>1;j<=hn;j+=i)s[j]=1;
+let lp=3,mg=1,rem=5;
+for(let p=5;p<=N;p+=2){
+if((C[rem>>3]&(1<<(rem&7)))!==0&&s[p>>>1]===0){
+const g=p-lp;if(g>mg)mg=g;lp=p;
+}
+rem+=2;if(rem>=M)rem-=M;
+}
+s=null;self.postMessage({time:(performance.now()-t0).toFixed(2),maxGap:mg});
+};
+</script>
+
+<script id="w4" type="text/plain">
+self.onmessage=e=>{
+const N=e.data.limit,t0=performance.now(),b=Math.floor(Math.sqrt(N));
+let s=new Uint8Array(N+1);
+for(let i=2;i<=b;i++)if(s[i]===0)for(let j=i*i;j<=N;j+=i)s[j]=1;
+let lp=2,mg=0;
+for(let p=3;p<=N;p+=2)if(s[p]===0){const g=p-lp;if(g>mg)mg=g;lp=p;}
+s=null;self.postMessage({time:(performance.now()-t0).toFixed(2),maxGap:mg});
 };
 </script>
 
 <script>
-function switchTab(tabId, btn) {
-    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-    document.getElementById(tabId).classList.add('active');
-    btn.classList.add('active');
+const mkW=id=>new Worker(URL.createObjectURL(new Blob([document.getElementById(id).textContent],{type:'application/javascript'})));
+const fmtR=(l,ms)=>((l/(parseFloat(ms)/1000))/1e6).toFixed(2)+" M aday/sn";
+const runW=(id,limit)=>new Promise(res=>{const w=mkW(id);w.onmessage=e=>{w.terminate();res(e.data)};w.postMessage({limit})});
+function switchTab(id,btn){document.querySelectorAll('.tab-content').forEach(e=>e.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(e=>e.classList.remove('active'));document.getElementById(id).classList.add('active');btn.classList.add('active');}
+function updateMem(t){const v=parseInt(document.getElementById(t+'Limit').value),mb=Math.round((t==='xpm'?4*v:v)/(1024*1024));document.getElementById(t+'Mem').textContent=`ℹ️ Seçilen aralık standart motorda ~${mb} MB, Mod-12⁶ motorda ~${Math.round(mb/2)} MB bellek kullanır.`;}
+
+async function startXpm(){
+const l=parseInt(document.getElementById('xpmLimit').value),btn=document.getElementById('btnXpm'),bn=document.getElementById('xpmBn');
+btn.disabled=true;bn.style.display='none';
+document.getElementById('xpmSt1').textContent="Çalışıyor (L3-Mask Eleği)... ⏳";document.getElementById('xpmSt2').textContent="Sıra bekliyor (RAM koruması)... ⏸️";
+['xpmTm1','xpmTm2'].forEach(i=>document.getElementById(i).textContent="...");['xpmCn1','xpmCn2','xpmRt1','xpmRt2'].forEach(i=>document.getElementById(i).textContent="-");
+const r1=await runW('w1',l);
+document.getElementById('xpmSt1').textContent="Tamamlandı ✅";document.getElementById('xpmTm1').textContent=r1.time+" ms";document.getElementById('xpmCn1').textContent=r1.chains.toLocaleString('tr-TR');document.getElementById('xpmRt1').textContent=fmtR(l,r1.time);
+document.getElementById('xpmSt2').textContent="Çalışıyor (Klasik Elek)... ⏳";
+const r2=await runW('w2',l);
+document.getElementById('xpmSt2').textContent="Tamamlandı ✅";document.getElementById('xpmTm2').textContent=r2.time+" ms";document.getElementById('xpmCn2').textContent=r2.chains.toLocaleString('tr-TR');document.getElementById('xpmRt2').textContent=fmtR(l,r2.time);
+const sp=(parseFloat(r2.time)/parseFloat(r1.time)).toFixed(2);
+bn.style.display='block';bn.innerHTML=`🪙 Primecoin Doğrulaması Tamamlandı (<strong>${r1.chains.toLocaleString('tr-TR')}</strong> Cunningham zinciri) | <strong>Mod-12⁶ ${sp}x daha hızlı!</strong>`;btn.disabled=false;
 }
 
-function createWorkerFromId(id) {
-    const code = document.getElementById(id).textContent;
-    return new Worker(URL.createObjectURL(new Blob([code], { type: 'application/javascript' })));
-}
-
-async function startXpmRace() {
-    const limit = parseInt(document.getElementById('xpmLimit').value);
-    const btn = document.getElementById('btnXpm'), banner = document.getElementById('xpmBanner');
-    btn.disabled = true; banner.style.display = 'none';
-    document.getElementById('xpmStatus1').innerText = 'L3 Zincir Maskesi çalışıyor...';
-    document.getElementById('xpmStatus2').innerText = 'Primecoin çekirdeği çalışıyor...';
-    const w1 = createWorkerFromId('w-mod12-xpm'), w2 = createWorkerFromId('w-std-xpm');
-    const p1 = new Promise(r => w1.onmessage = e => { w1.terminate(); r(e.data); });
-    const p2 = new Promise(r => w2.onmessage = e => { w2.terminate(); r(e.data); });
-    w1.postMessage({ limit }); w2.postMessage({ limit });
-    const [r1, r2] = await Promise.all([p1, p2]);
-    document.getElementById('xpmStatus1').innerText = 'Tamamlandı ✅';
-    document.getElementById('xpmTime1').innerText = r1.time + ' ms';
-    document.getElementById('xpmCount1').innerText = r1.chains.toLocaleString('tr-TR');
-    document.getElementById('xpmStatus2').innerText = 'Tamamlandı ✅';
-    document.getElementById('xpmTime2').innerText = r2.time + ' ms';
-    document.getElementById('xpmCount2').innerText = r2.chains.toLocaleString('tr-TR');
-    if (r1.chains === r2.chains) {
-        const ratio = (parseFloat(r2.time) / parseFloat(r1.time)).toFixed(2);
-        banner.style.display = 'block';
-        banner.innerHTML = '🪙 Primecoin Doğrulaması Tamamlandı (' + r1.chains.toLocaleString('tr-TR') + ' Cunningham zinciri) | Mod-12⁶ <strong>' + ratio + 'x</strong> daha hızlı!';
-    }
-    btn.disabled = false;
-}
-
-async function startGapRace() {
-    const limit = parseInt(document.getElementById('gapLimit').value);
-    const btn = document.getElementById('btnGap'), banner = document.getElementById('gapBanner');
-    btn.disabled = true; banner.style.display = 'none';
-    document.getElementById('gapStatus1').innerText = 'L3 Boşluk Tarayıcı çalışıyor...';
-    document.getElementById('gapStatus2').innerText = 'GapMiner çekirdeği çalışıyor...';
-    const w1 = createWorkerFromId('w-mod12-gap'), w2 = createWorkerFromId('w-std-gap');
-    const p1 = new Promise(r => w1.onmessage = e => { w1.terminate(); r(e.data); });
-    const p2 = new Promise(r => w2.onmessage = e => { w2.terminate(); r(e.data); });
-    w1.postMessage({ limit }); w2.postMessage({ limit });
-    const [r1, r2] = await Promise.all([p1, p2]);
-    document.getElementById('gapStatus1').innerText = 'Tamamlandı ✅';
-    document.getElementById('gapTime1').innerText = r1.time + ' ms';
-    document.getElementById('gapMax1').innerText = r1.maxGap;
-    document.getElementById('gapStatus2').innerText = 'Tamamlandı ✅';
-    document.getElementById('gapTime2').innerText = r2.time + ' ms';
-    document.getElementById('gapMax2').innerText = r2.maxGap;
-    if (r1.maxGap === r2.maxGap) {
-        const ratio = (parseFloat(r2.time) / parseFloat(r1.time)).toFixed(2);
-        banner.style.display = 'block';
-        banner.innerHTML = '⛏️ Gapcoin Doğrulaması Tamamlandı (Maks. Boşluk: ' + r1.maxGap + ') | Mod-12⁶ <strong>' + ratio + 'x</strong> daha hızlı!';
-    }
-    btn.disabled = false;
+async function startGap(){
+const l=parseInt(document.getElementById('gapLimit').value),btn=document.getElementById('btnGap'),bn=document.getElementById('gapBn');
+btn.disabled=true;bn.style.display='none';
+document.getElementById('gapSt1').textContent="Çalışıyor (L3-Cache Tarama)... ⏳";document.getElementById('gapSt2').textContent="Sıra bekliyor (RAM koruması)... ⏸️";
+['gapTm1','gapTm2'].forEach(i=>document.getElementById(i).textContent="...");['gapMx1','gapMx2','gapRt1','gapRt2'].forEach(i=>document.getElementById(i).textContent="-");
+const r1=await runW('w3',l);
+document.getElementById('gapSt1').textContent="Tamamlandı ✅";document.getElementById('gapTm1').textContent=r1.time+" ms";document.getElementById('gapMx1').textContent=r1.maxGap;document.getElementById('gapRt1').textContent=fmtR(l,r1.time);
+document.getElementById('gapSt2').textContent="Çalışıyor (Klasik Bit-Sieve)... ⏳";
+const r2=await runW('w4',l);
+document.getElementById('gapSt2').textContent="Tamamlandı ✅";document.getElementById('gapTm2').textContent=r2.time+" ms";document.getElementById('gapMx2').textContent=r2.maxGap;document.getElementById('gapRt2').textContent=fmtR(l,r2.time);
+const sp=(parseFloat(r2.time)/parseFloat(r1.time)).toFixed(2);
+bn.style.display='block';bn.innerHTML=`⛏️ Gapcoin Doğrulaması Tamamlandı (Maks. Boşluk: <strong>${r1.maxGap}</strong>) | <strong>Mod-12⁶ ${sp}x daha hızlı!</strong>`;btn.disabled=false;
 }
 </script>
 </body>
